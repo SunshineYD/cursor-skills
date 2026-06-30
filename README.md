@@ -1,112 +1,103 @@
-# mp-qr-poster · Cursor Agent Skill
+# cursor-skills
 
-个人可复用的 **Cursor Skill**：在 **uni-app 微信小程序**（Vue 3 + TypeScript + Sass）中实现二维码海报生成，并与 PC 端 `html2canvas` / `vue-qr` 方案区分。
+个人 **Cursor Agent Skills** 合集（monorepo）。一个仓库管理多种 Skill，通过安装脚本链到 `~/.cursor/skills/`。
 
-适用于任意业务项目（班级码、邀请卡、会员卡等），**不绑定**特定仓库。
+技术栈默认：**uni-app · Vue 3 · TypeScript · 微信小程序**（各 Skill 在子目录 `README.md` 中单独说明）。
 
-## 技术栈
+## Skill 索引
 
-- uni-app 3.x（`mp-weixin`）
-- Vue 3 Composition API + TypeScript
-- Canvas 2D + 旧版 canvas（双 canvas）
-- [uqrcodejs](https://www.npmjs.com/package/uqrcodejs)
+| Skill | 目录 | 说明 |
+|-------|------|------|
+| mp-qr-poster | [mp-qr-poster/](mp-qr-poster/) | 小程序二维码海报（Canvas 2D + uqrcodejs，对齐 PC html2canvas） |
 
-## 安装到 Cursor
+> 新增 Skill：在仓库根下新建目录，包含 `SKILL.md` 即可，再运行安装脚本。
 
-Skill 目录名必须为 `mp-qr-poster`，放在 Cursor 个人 skills 路径下。
+## 安装（推荐）
 
-### 方式一：Git clone（推荐）
+克隆本仓库到任意位置，运行安装脚本，将**每个子 Skill** 软链到 Cursor 个人 skills 目录：
 
 ```bash
-# macOS / Linux
-git clone https://github.com/YOUR_USERNAME/cursor-skill-mp-qr-poster.git ~/.cursor/skills/mp-qr-poster
-
-# Windows（Git Bash）
-git clone https://github.com/YOUR_USERNAME/cursor-skill-mp-qr-poster.git "$USERPROFILE/.cursor/skills/mp-qr-poster"
+git clone https://github.com/YOUR_USERNAME/cursor-skills.git ~/cursor-skills
+cd ~/cursor-skills
+./install.sh
 ```
 
-更新：
+Windows PowerShell：
 
-```bash
-cd ~/.cursor/skills/mp-qr-poster && git pull
+```powershell
+git clone https://github.com/YOUR_USERNAME/cursor-skills.git $env:USERPROFILE\cursor-skills
+cd $env:USERPROFILE\cursor-skills
+.\install.ps1
 ```
 
-### 方式二：手动复制
+安装结果示例：
 
-将本仓库**根目录**（含 `SKILL.md`）复制到：
-
-| 系统 | 路径 |
-|------|------|
-| macOS / Linux | `~/.cursor/skills/mp-qr-poster/` |
-| Windows | `%USERPROFILE%\.cursor\skills\mp-qr-poster\` |
-
-### 方式三：项目级（仅当前仓库）
-
-```bash
-mkdir -p your-project/.cursor/skills
-cp -r mp-qr-poster your-project/.cursor/skills/
+```
+~/.cursor/skills/mp-qr-poster/  →  ~/cursor-skills/mp-qr-poster/
 ```
 
-团队可 submodule：
+更新所有 Skill：
 
 ```bash
-git submodule add https://github.com/YOUR_USERNAME/cursor-skill-mp-qr-poster.git .cursor/skills/mp-qr-poster
+cd ~/cursor-skills && git pull
+# 软链无需重装；若改了目录名请重新运行 install.sh
+```
+
+### 自定义 skills 目录
+
+```bash
+CURSOR_SKILLS_DIR=/path/to/skills ./install.sh
 ```
 
 ## 在对话中使用
 
-1. **自动**：描述「小程序二维码海报」「uni-app canvas 海报」「对齐 PC 海报」等，Agent 可能自动加载
-2. **手动**：`@mp-qr-poster` 或 `@~/.cursor/skills/mp-qr-poster/SKILL.md`
-3. **新业务**：说明 feature 名称 + 是否有 PC 参考稿，让 Agent 按 Skill 四层结构脚手架
+- 手动：`@mp-qr-poster` 或 `@~/cursor-skills/mp-qr-poster/SKILL.md`
+- 自动：描述与 Skill `description` 匹配时 Agent 可能自动加载
+
+## 项目级安装（团队）
+
+```bash
+git submodule add https://github.com/YOUR_USERNAME/cursor-skills.git .cursor/skills-lib
+./.cursor/skills-lib/install.sh   # 或指定 CURSOR_SKILLS_DIR=.cursor/skills
+```
+
+也可只复制单个 Skill 到业务仓库：
+
+```bash
+cp -r mp-qr-poster your-project/.cursor/skills/mp-qr-poster
+```
 
 ## 仓库结构
 
 ```
-├── SKILL.md                 # Agent 主指令（必需）
-├── reference.md             # API 与坐标换算细节
-├── examples.md              # 新项目目录脚手架
-├── templates/
-│   ├── poster-helpers.ts      # Canvas 绘制、保存、权限
-│   ├── poster-qr.example.ts   # uqrcodejs 最小 QR 管线
-│   └── poster-layout.example.ts
-└── README.md
+cursor-skills/
+├── README.md           # 本文件
+├── LICENSE
+├── install.sh          # macOS / Linux / Git Bash
+├── install.ps1         # Windows
+└── {skill-name}/
+    ├── SKILL.md        # 必需 — Agent 入口
+    ├── README.md       # 人类可读说明
+    ├── reference.md    # 可选
+    ├── examples.md
+    └── templates/
 ```
 
-## 业务项目接入步骤
+## 新增 Skill  checklist
 
-1. `npm i uqrcodejs`
-2. `manifest.json` 声明 `scope.writePhotosAlbum`
-3. 复制 `templates/` 到业务项目：
-   - `poster-helpers.ts` → `src/utils/poster/helpers.ts`
-   - `poster-qr.example.ts` → `src/utils/{feature}Qr.ts`（替换 `{feature}`）
-   - `poster-layout.example.ts` → `src/utils/{feature}PosterLayout.ts`
-4. 按 `examples.md` 创建 `*PosterCanvas` / `Download*Sheet`
-5. 准备 Figma 背景 PNG + QR 中心 logo PNG
-6. 若有 PC 版，把 CSS 像素换算进 Layout 常量
+1. 创建 `your-skill/SKILL.md`（含 YAML frontmatter：`name`、`description`）
+2. 目录名与 `name` 一致，小写连字符
+3. 运行 `./install.sh`
+4. 在本表「Skill 索引」增加一行
 
-## 发布到你自己的 GitHub
+## 发布到 GitHub
 
 ```bash
-cd cursor-skill-mp-qr-poster
-git init
-git add .
-git commit -m "feat: initial mp-qr-poster cursor skill"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/cursor-skill-mp-qr-poster.git
+git remote add origin https://github.com/YOUR_USERNAME/cursor-skills.git
 git push -u origin main
 ```
 
-将 README 中的 `YOUR_USERNAME` 换成你的 GitHub 用户名。
-
-## 与 PC Web 的关系
-
-| PC | 小程序 |
-|----|--------|
-| DOM + CSS | 背景图 + Canvas 坐标 |
-| vue-qr | uqrcodejs |
-| html2canvas | Canvas 2D 导出 |
-
-Skill 指导 Agent **换算坐标**、**双 canvas 架构**、**PNG logo 叠层**，而不是照搬 DOM。
+建议仓库名：**`cursor-skills`**（与本地目录一致）。
 
 ## License
 
