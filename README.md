@@ -17,7 +17,7 @@
 克隆本仓库到任意位置，运行安装脚本，将**每个子 Skill** 软链到 Cursor 个人 skills 目录：
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cursor-skills.git ~/cursor-skills
+git clone https://github.com/SunshineYD/cursor-skills.git ~/cursor-skills
 cd ~/cursor-skills
 ./install.sh
 ```
@@ -25,7 +25,7 @@ cd ~/cursor-skills
 Windows PowerShell：
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/cursor-skills.git $env:USERPROFILE\cursor-skills
+git clone https://github.com/SunshineYD/cursor-skills.git $env:USERPROFILE\cursor-skills
 cd $env:USERPROFILE\cursor-skills
 .\install.ps1
 ```
@@ -57,7 +57,7 @@ CURSOR_SKILLS_DIR=/path/to/skills ./install.sh
 ## 项目级安装（团队）
 
 ```bash
-git submodule add https://github.com/YOUR_USERNAME/cursor-skills.git .cursor/skills-lib
+git submodule add https://github.com/SunshineYD/cursor-skills.git .cursor/skills-lib
 ./.cursor/skills-lib/install.sh   # 或指定 CURSOR_SKILLS_DIR=.cursor/skills
 ```
 
@@ -93,7 +93,7 @@ cursor-skills/
 ## 发布到 GitHub
 
 ```bash
-git remote add origin https://github.com/YOUR_USERNAME/cursor-skills.git
+git remote add origin https://github.com/SunshineYD/cursor-skills.git
 git push -u origin main
 ```
 
