@@ -19,9 +19,15 @@ for skill_dir in "$REPO_ROOT"/*/; do
     continue
   fi
 
-  ln -sfn "$source" "$target"
-  echo "Linked ${name}"
-  echo "  ${target} -> ${source}"
+  if ln -sfn "$source" "$target" 2>/dev/null; then
+    echo "Linked ${name}"
+    echo "  ${target} -> ${source}"
+  else
+    echo "Symlink failed for ${name}, copying instead..."
+    rm -rf "$target"
+    cp -R "$source" "$target"
+    echo "Copied ${name} to ${target}"
+  fi
   linked=$((linked + 1))
 done
 
